@@ -1,0 +1,18 @@
+{
+  "name": "Fitness Tracker Pro",
+  "short_name": "Fitness Tracker",
+  "description": "Персональный трекер тренировок, питания и прогресса",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17182d",
+  "theme_color": "#17182d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

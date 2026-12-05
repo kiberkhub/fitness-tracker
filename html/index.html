@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17182d">
+  <meta name="description" content="Персональный трекер тренировок, питания и прогресса.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>FITNESS TRACKER PRO</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">YOUR PERSONAL FITNESS SPACE</div>
+        <h1>FITNESS <span>TRACKER</span></h1>
+      </div>
+      <button class="avatar" id="profileShortcut" aria-label="Профиль">👤</button>
+    </header>
+
+    <section class="welcome card" id="welcomeCard">
+      <div>
+        <p class="eyebrow">ТВОЯ ФОРМА — ТВОЙ ПЛАН</p>
+        <h2 id="welcomeTitle">Начни с настройки профиля</h2>
+        <p class="muted" id="welcomeSubtitle">Ответь на несколько вопросов — приложение подготовит план тренировок и питания.</p>
+      </div>
+      <button class="primary" id="startSetup">Настроить профиль</button>
+    </section>
+
+    <nav class="tabs" aria-label="Основная навигация">
+      <button class="tab active" data-tab="dashboard">Главная</button>
+      <button class="tab" data-tab="workouts">Тренировки</button>
+      <button class="tab" data-tab="nutrition">Питание</button>
+      <button class="tab" data-tab="calculators">Калькуляторы</button>
+      <button class="tab" data-tab="progress">Прогресс</button>
+      <button class="tab" data-tab="profile">Профиль</button>
+    </nav>
+
+    <main>
+      <section class="page active" id="dashboard">
+        <div class="section-heading"><div><p class="eyebrow">OVERVIEW</p><h2>Твой день</h2></div><span class="date-pill" id="todayDate"></span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>Текущий вес</span><strong id="dashWeight">—</strong><small>кг</small></article>
+          <article class="stat-card"><span>Цель по калориям</span><strong id="dashCalories">—</strong><small>ккал / день</small></article>
+          <article class="stat-card"><span>Тренировок</span><strong id="dashWorkouts">0</strong><small>отмечено</small></article>
+          <article class="stat-card"><span>Вода сегодня</span><strong id="dashWater">0</strong><small>мл</small></article>
+        </div>
+        <div class="two-col">
+          <article class="card">
+            <div class="card-title"><h3>План на сегодня</h3><span class="tag">ПЛАН</span></div>
+            <div id="todayPlan" class="empty-state">Настрой профиль, чтобы получить персональный план.</div>
+          </article>
+          <article class="card">
+            <div class="card-title"><h3>Быстрые действия</h3></div>
+            <div class="quick-actions">
+              <button class="action" data-go="workouts">🏋️ Открыть тренировку</button>
+              <button class="action" data-go="nutrition">🥗 Посмотреть питание</button>
+              <button class="action" data-go="progress">⚖️ Записать вес</button>
+              <button class="action" id="waterQuick">💧 +250 мл воды</button>
+            </div>
+          </article>
+        </div>
+        <article class="card">
+          <div class="card-title"><h3>Цели на день</h3><span class="muted" id="goalHint">Персональные ориентиры</span></div>
+          <div class="goal-row"><span>Белки</span><div class="progress-track"><i id="proteinBar"></i></div><b id="proteinGoal">— г</b></div>
+          <div class="goal-row"><span>Жиры</span><div class="progress-track"><i id="fatBar"></i></div><b id="fatGoal">— г</b></div>
+          <div class="goal-row"><span>Углеводы</span><div class="progress-track"><i id="carbBar"></i></div><b id="carbGoal">— г</b></div>
+        </article>
+      </section>
+
+      <section class="page" id="workouts">
+        <div class="section-heading"><div><p class="eyebrow">TRAIN SMART</p><h2>Тренировки</h2></div><button class="secondary" id="regenerateWorkout">↻ Обновить план</button></div>
+        <div class="card">
+          <div class="card-title"><h3>Твоя программа</h3><span class="tag" id="splitTag">ПЕРСОНАЛЬНО</span></div>
+          <p class="muted" id="workoutDescription">Заполни профиль, чтобы создать расписание.</p>
+          <div id="workoutSchedule" class="schedule-list empty-state">Пока нет программы.</div>
+        </div>
+        <div class="card">
+          <div class="card-title"><h3>Тренировка дня</h3><span class="tag">ТРЕКЕР</span></div>
+          <div id="activeWorkout" class="empty-state">Выбери день в расписании.</div>
+          <div class="timer-box">
+            <div><small class="muted">Таймер отдыха</small><strong id="timerDisplay">01:30</strong></div>
+            <div class="timer-controls"><button class="secondary" id="timerStart">Старт</button><button class="ghost" id="timerReset">Сброс</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="nutrition">
+        <div class="section-heading"><div><p class="eyebrow">FUEL YOUR BODY</p><h2>Питание</h2></div><span class="tag">БЖУ</span></div>
+        <div class="stats-grid macro-grid">
+          <article class="stat-card"><span>Калории</span><strong id="foodCalories">—</strong><small>ккал</small></article>
+          <article class="stat-card"><span>Белки</span><strong id="foodProtein">—</strong><small>г</small></article>
+          <article class="stat-card"><span>Жиры</span><strong id="foodFat">—</strong><small>г</small></article>
+          <article class="stat-card"><span>Углеводы</span><strong id="foodCarbs">—</strong><small>г</small></article>
+        </div>
+        <div class="card intake-card">
+          <div class="card-title"><h3>Съедено сегодня</h3><span class="tag">ДНЕВНИК</span></div>
+          <div class="intake-summary"><strong id="todayFoodCalories">0</strong><span>из <b id="todayFoodTarget">—</b> ккал</span><small id="todayFoodRemaining">Добавь продукты в дневник, чтобы видеть остаток.</small></div>
+          <div class="intake-track"><i id="todayFoodBar"></i></div>
+          <div class="intake-macros">
+            <span>Б: <b id="todayFoodProtein">0</b> г</span>
+            <span>Ж: <b id="todayFoodFat">0</b> г</span>
+            <span>У: <b id="todayFoodCarbs">0</b> г</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><h3>Пример меню на день</h3><button class="secondary" id="newMenu">Другое меню</button></div>
+          <p class="muted" id="menuNote">Меню — пример, порции можно адаптировать под расчётную норму.</p>
+          <div id="mealList" class="meal-list"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><h3>Дневник питания</h3><span class="muted">Добавляй съеденное</span></div>
+          <form id="foodForm" class="form-grid">
+            <label>Продукт / блюдо<input id="foodName" required placeholder="Например, творог"></label>
+            <label>Калории<input id="foodKcal" type="number" min="0" required placeholder="180"></label>
+            <label>Белки, г<input id="foodP" type="number" min="0" step="0.1" value="0"></label>
+            <label>Жиры, г<input id="foodF" type="number" min="0" step="0.1" value="0"></label>
+            <label>Углеводы, г<input id="foodC" type="number" min="0" step="0.1" value="0"></label>
+            <button class="primary full" type="submit">Добавить в дневник</button>
+          </form>
+          <div id="foodLog" class="log-list"></div>
+        </div>
+      </section>
+
+      <section class="page" id="calculators">
+        <div class="section-heading"><div><p class="eyebrow">KNOW YOUR NUMBERS</p><h2>Калькуляторы</h2></div></div>
+        <div class="card">
+          <h3>Расчёт калорий и БЖУ</h3>
+          <p class="muted">Используются формула Миффлина — Сан Жеора и коэффициент активности. Результат ориентировочный.</p>
+          <form id="calcForm" class="form-grid">
+            <label>Пол<select id="calcSex"><option value="male">Мужской</option><option value="female">Женский</option></select></label>
+            <label>Возраст, лет<input id="calcAge" type="number" min="14" max="100" value="25" required></label>
+            <label>Рост, см<input id="calcHeight" type="number" min="120" max="230" value="175" required></label>
+            <label>Вес, кг<input id="calcWeight" type="number" min="35" max="250" step="0.1" value="75" required></label>
+            <label>Активность<select id="calcActivity"><option value="1.2">Минимальная</option><option value="1.375">Лёгкая (1–3 тренировки)</option><option value="1.55" selected>Средняя (3–5 тренировок)</option><option value="1.725">Высокая (6–7 тренировок)</option><option value="1.9">Очень высокая</option></select></label>
+            <label>Цель<select id="calcGoal"><option value="bulk">Набор массы</option><option value="maintain">Поддержание</option><option value="cut">Похудение</option></select></label>
+            <button class="primary full" type="submit">Рассчитать</button>
+          </form>
+          <div id="calcResult" class="result-panel" aria-live="polite">Введи данные и нажми «Рассчитать».</div>
+        </div>
+        <div class="card">
+          <h3>Индекс массы тела (ИМТ)</h3>
+          <form id="bmiForm" class="form-grid">
+            <label>Рост, см<input id="bmiHeight" type="number" min="120" max="230" value="175"></label>
+            <label>Вес, кг<input id="bmiWeight" type="number" min="25" max="300" step="0.1" value="75"></label>
+            <button class="secondary full" type="submit">Рассчитать ИМТ</button>
+          </form>
+          <div id="bmiResult" class="result-panel">ИМТ — ориентировочный показатель, он не оценивает состав тела и мышечную массу.</div>
+        </div>
+      </section>
+
+      <section class="page" id="progress">
+        <div class="section-heading"><div><p class="eyebrow">SMALL STEPS, BIG RESULTS</p><h2>Прогресс</h2></div></div>
+        <div class="card">
+          <h3>Записать вес</h3>
+          <form id="weightForm" class="inline-form">
+            <input id="weightInput" type="number" min="25" max="300" step="0.1" placeholder="Текущий вес, кг" required>
+            <button class="primary" type="submit">Сохранить</button>
+          </form>
+          <div id="weightHistory" class="history-list"></div>
+        </div>
+        <div class="card">
+          <h3>Отметить тренировку</h3>
+          <p class="muted">Записывай выполненные занятия — история сохранится на этом устройстве.</p>
+          <form id="workoutLogForm" class="inline-form">
+            <input id="workoutLogName" placeholder="Например, Грудь + трицепс" required>
+            <button class="secondary" type="submit">Отметить</button>
+          </form>
+          <div id="workoutHistory" class="history-list"></div>
+        </div>
+        <div class="card">
+          <h3>Вода</h3>
+          <p class="muted">Отмечай выпитую воду в течение дня.</p>
+          <div class="water-controls"><strong id="waterTotal">0 мл</strong><button class="secondary" id="waterAdd">+250 мл</button><button class="ghost" id="waterReset">Сбросить день</button></div>
+        </div>
+      </section>
+
+      <section class="page" id="profile">
+        <div class="section-heading"><div><p class="eyebrow">ABOUT YOU</p><h2>Профиль</h2></div></div>
+        <div class="card">
+          <div class="card-title"><h3>Персональные настройки</h3><span class="tag">ПРОФИЛЬ</span></div>
+          <form id="profileForm" class="form-grid">
+            <label>Имя<input id="profileName" placeholder="Как к тебе обращаться"></label>
+            <label>Пол<select id="profileSex"><option value="male">Мужской</option><option value="female">Женский</option></select></label>
+            <label>Возраст<input id="profileAge" type="number" min="14" max="100" required></label>
+            <label>Рост, см<input id="profileHeight" type="number" min="120" max="230" required></label>
+            <label>Вес, кг<input id="profileWeight" type="number" min="35" max="250" step="0.1" required></label>
+            <label>Цель<select id="profileGoal"><option value="bulk">Набор мышечной массы</option><option value="cut">Похудение</option><option value="maintain">Поддержание формы</option><option value="recomp">Рекомпозиция тела</option><option value="strength">Увеличение силы</option></select></label>
+            <label>Опыт<select id="profileLevel"><option value="beginner">Новичок</option><option value="intermediate">Средний</option><option value="advanced">Опытный</option></select></label>
+            <label>Тренировок в неделю<select id="profileDays"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+            <label>Где тренируешься<select id="profilePlace"><option value="gym">В тренажёрном зале</option><option value="home">Дома</option></select></label>
+            <label>Активность<select id="profileActivity"><option value="1.2">Низкая</option><option value="1.375">Лёгкая</option><option value="1.55" selected>Средняя</option><option value="1.725">Высокая</option></select></label>
+            <fieldset class="full"><legend>Приоритетные группы мышц</legend><div class="check-grid">
+              <label><input type="checkbox" name="focus" value="chest"> Грудь</label>
+              <label><input type="checkbox" name="focus" value="back"> Спина</label>
+              <label><input type="checkbox" name="focus" value="arms"> Руки</label>
+              <label><input type="checkbox" name="focus" value="shoulders"> Плечи</label>
+              <label><input type="checkbox" name="focus" value="legs"> Ноги</label>
+              <label><input type="checkbox" name="focus" value="glutes"> Ягодицы</label>
+              <label><input type="checkbox" name="focus" value="abs"> Пресс</label>
+            </div></fieldset>
+            <button class="primary full" type="submit">Сохранить профиль и создать план</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Данные приложения</h3>
+          <p class="muted">Все записи хранятся локально в браузере на этом устройстве.</p>
+          <div class="profile-tools"><button class="secondary" id="exportData" type="button">Экспортировать резервную копию</button><button class="danger" id="clearData" type="button">Удалить все данные</button></div>
+        </div>
+      </section>
+    </main>
+    <footer>FITNESS TRACKER PRO <span>•</span> Тренируйся осознанно</footer>
+  </div>
+
+  <dialog id="setupDialog">
+    <form method="dialog" id="setupForm">
+      <div class="dialog-head"><div><p class="eyebrow">QUICK START</p><h2>Создадим твой план</h2></div><button class="close" value="cancel" aria-label="Закрыть">×</button></div>
+      <p class="muted">Это короткая анкета. Подробные параметры можно будет изменить в профиле.</p>
+      <div class="form-grid">
+        <label>Пол<select id="setupSex"><option value="male">Мужской</option><option value="female">Женский</option></select></label>
+        <label>Цель<select id="setupGoal"><option value="bulk">Набор массы</option><option value="cut">Похудение</option><option value="maintain">Поддержание формы</option><option value="recomp">Рекомпозиция</option><option value="strength">Сила</option></select></label>
+        <label>Возраст<input id="setupAge" type="number" min="14" max="100" value="20" required></label>
+        <label>Рост, см<input id="setupHeight" type="number" min="120" max="230" value="175" required></label>
+        <label>Вес, кг<input id="setupWeight" type="number" min="35" max="250" value="75" step="0.1" required></label>
+        <label>Тренировок в неделю<select id="setupDays"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        <fieldset class="full"><legend>Что хочешь развивать?</legend><div class="check-grid">
+          <label><input type="checkbox" name="setupFocus" value="chest" checked> Грудь</label><label><input type="checkbox" name="setupFocus" value="back" checked> Спина</label><label><input type="checkbox" name="setupFocus" value="arms"> Руки</label><label><input type="checkbox" name="setupFocus" value="shoulders"> Плечи</label><label><input type="checkbox" name="setupFocus" value="legs" checked> Ноги</label><label><input type="checkbox" name="setupFocus" value="glutes"> Ягодицы</label><label><input type="checkbox" name="setupFocus" value="abs"> Пресс</label>
+        </div></fieldset>
+      </div>
+      <button class="primary full" id="setupSubmit" type="submit">Создать мой план</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+  <script>if ("serviceWorker" in navigator && location.protocol !== "file:") { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
+</body>
+</html>
